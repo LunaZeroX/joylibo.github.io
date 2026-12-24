@@ -1,0 +1,11 @@
+{
+  // Cloudflare Workers + Static Assets：纯静态托管（Hugo 构建产物 public/）
+  // 与 Cloudflare Dashboard 中项目名 joylibo-github-io 保持一致
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "joylibo-github-io",
+  "compatibility_date": "2026-12-24",
+  "assets": {
+    "directory": "./public",
+    "not_found_handling": "404-page"
+  }
+}
