@@ -7,7 +7,7 @@ favicon = "images/favicon.svg"
 # logo_darkmode = "images/logo-dark.svg"
 logo_webp = false
 # logo text will only show when logo is missing.
-logo_text = "李勃老师"
+logo_text = "临时预览"
 # navbar fixed to top
 navbar_fixed = true
 # theme-mode
