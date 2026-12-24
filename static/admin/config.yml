@@ -1,0 +1,104 @@
+# Sveltia CMS 配置 — LunaZeroX/joylibo.github.io（Hugo + Hugoplate）
+# 部署后请把 base_url 换成你部署的 sveltia/sveltia-cms-auth Worker 地址
+backend:
+  name: github
+  repo: LunaZeroX/joylibo.github.io
+  branch: master
+  base_url: https://your-cms-auth.workers.dev   # TODO: 替换为你的 Worker URL（如 https://sveltia-cms-auth.xxx.workers.dev）
+
+# 站点正式地址（影响 CMS 预览链接与 OAuth 域名校验；部署到 Cloudflare Pages 后改成你的域名）
+# site_url: https://your-project.pages.dev
+
+locale: zh_Hans
+
+# 上传的图片保存到仓库 static/images，站点内路径为 /images
+media_folder: static/images
+public_folder: /images
+
+collections:
+  - name: blog
+    label: 博客文章
+    label_singular: 博客文章
+    description: 课程之外的心得、随笔
+    folder: content/english/blog
+    create: true
+    slug: "{{slug}}"
+    preview_path: "/blog/{{slug}}/"
+    index_file:
+      name: _index
+      label: 博客页介绍
+      icon: home
+      fields:
+        - { label: 页面标题, name: title, widget: string }
+        - { label: SEO 标题, name: meta_title, widget: string, required: false }
+        - { label: 页面描述, name: description, widget: text, required: false }
+    fields:
+      - { label: 标题, name: title, widget: string }
+      - { label: SEO 标题, name: meta_title, widget: string, required: false }
+      - { label: 摘要, name: description, widget: text, required: false }
+      - { label: 发布时间, name: date, widget: datetime, format: "YYYY-MM-DDTHH:mm:ssZ", default: "" }
+      - { label: 封面图, name: image, widget: image, required: false }
+      - { label: 分类, name: categories, widget: list, required: false }
+      - { label: 作者, name: author, widget: string, default: "Li Bo" }
+      - { label: 标签, name: tags, widget: list, required: false }
+      - { label: 草稿, name: draft, widget: boolean, default: false }
+      - { label: 正文, name: body, widget: markdown }
+
+  - name: lessons
+    label: 课程课件
+    label_singular: 课程课件
+    description: 零到全栈 · 每节课的课件
+    folder: content/english/zero-to-fullstack/lessons
+    create: true
+    slug: "{{slug}}"
+    preview_path: "/zero-to-fullstack/lessons/{{slug}}/"
+    fields:
+      - { label: 标题, name: title, widget: string }
+      - { label: SEO 标题, name: meta_title, widget: string, required: false }
+      - { label: 摘要, name: description, widget: text, required: false }
+      - { label: 发布时间, name: date, widget: datetime, format: "YYYY-MM-DDTHH:mm:ssZ", default: "" }
+      - { label: 封面图, name: image, widget: image, required: false }
+      - { label: 分类, name: categories, widget: list, required: false }
+      - { label: 标签, name: tags, widget: list, required: false }
+      - { label: 排序权重, name: weight, widget: number, required: false }
+      - { label: 草稿, name: draft, widget: boolean, default: false }
+      - { label: 正文, name: body, widget: markdown }
+
+  - name: pages
+    label: 固定页面
+    files:
+      - name: about
+        label: 关于页
+        file: content/english/about/_index.md
+        preview_path: "/about/"
+        fields:
+          - { label: 标题, name: title, widget: string }
+          - { label: SEO 标题, name: meta_title, widget: string, required: false }
+          - { label: 描述, name: description, widget: text, required: false }
+          - { label: 配图, name: image, widget: image, required: false }
+          - { label: 模板（勿改）, name: layout, widget: hidden, default: about }
+          - { label: 草稿, name: draft, widget: boolean, default: false }
+          - { label: 正文, name: body, widget: markdown }
+
+      - name: zero-to-fullstack
+        label: 零到全栈 · 系列主页
+        file: content/english/zero-to-fullstack/_index.md
+        preview_path: "/zero-to-fullstack/"
+        fields:
+          - { label: 标题, name: title, widget: string }
+          - { label: SEO 标题, name: meta_title, widget: string, required: false }
+          - { label: 描述, name: description, widget: text, required: false }
+          - { label: 草稿, name: draft, widget: boolean, default: false }
+          - { label: 正文, name: body, widget: markdown }
+
+      - name: contact
+        label: 联系页
+        file: content/english/contact/_index.md
+        preview_path: "/contact/"
+        fields:
+          - { label: 标题, name: title, widget: string }
+          - { label: SEO 标题, name: meta_title, widget: string, required: false }
+          - { label: 描述, name: description, widget: text, required: false }
+          - { label: 模板（勿改）, name: layout, widget: hidden, default: contact }
+          - { label: 草稿, name: draft, widget: boolean, default: false }
+          - { label: 正文, name: body, widget: markdown }
