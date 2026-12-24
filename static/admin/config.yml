@@ -6,8 +6,8 @@ backend:
   branch: master
   base_url: https://your-cms-auth.workers.dev   # TODO: 替换为你的 Worker URL（如 https://sveltia-cms-auth.xxx.workers.dev）
 
-# 站点正式地址（影响 CMS 预览链接与 OAuth 域名校验；部署到 Cloudflare Pages 后改成你的域名）
-# site_url: https://your-project.pages.dev
+# 站点正式地址（影响 CMS 预览链接与链接建议；绑定自定义域名后改成你的正式域名）
+site_url: https://joylibo-github-io.atjqojrood.workers.dev
 
 locale: zh_Hans
 
